@@ -1,0 +1,7 @@
+a.name|r.role
+"Tom Hanks"|"Forrest Gump"
+"Robin Wright"|"Jenny Curran"
+"Gary Sinise"|"Lt. Dan Taylor"
+"Mykelti Williamson"|"Pvt. Benjamin Buford 'Bubba' Blue"
+"Sally Field"|"Mrs. Gump"
+"Haley Joel Osment"|"Young Forrest Gump"

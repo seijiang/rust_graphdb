@@ -1,0 +1,1 @@
+match (n:User{login:"Lyl"}) return n; 

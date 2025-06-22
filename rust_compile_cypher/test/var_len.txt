@@ -1,0 +1,1 @@
+match (u:Movie)-[e*1..1]->(m:Genre) return u,m

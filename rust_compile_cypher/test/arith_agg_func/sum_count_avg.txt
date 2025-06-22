@@ -1,0 +1,1 @@
+match (n) return sum(n.id),count(n.id),avg(n.id),sum(n.id)/count(n.id);

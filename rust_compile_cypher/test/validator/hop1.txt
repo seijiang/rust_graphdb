@@ -1,0 +1,1 @@
+match (:User)-[e*1..8]-(:Keyword),(n:Person)-[r*1..8]->(:Keyword) return n; 

@@ -1,0 +1,1 @@
+match (n:User) where n.id =1 with n.id as id match (m) where m.id=id with m match (k) with k return distinct k;

@@ -1,0 +1,2 @@
+MATCH (user1{id:296})
+RETURN user1

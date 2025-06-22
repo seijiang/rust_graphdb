@@ -1,0 +1,20 @@
+name: rust_compile_cypher
+version: "1.0"
+author: xcj,hhr,lyl
+about: 编译输入的cypher语句,返回执行结果
+args:
+    - data_path:
+        short: d
+        long: data_path
+        help: the path of data
+        takes_value: true
+    - graph:
+        short: g
+        long: graph
+        takes_value: true
+        help: name of graph
+    - cypher:
+        short: c
+        long: cypher
+        takes_value: true
+        help: the path of cypher file or just cypher string

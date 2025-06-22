@@ -1,0 +1,2 @@
+MATCH (user2:User{id:2}),(user1:User{login:"Julian"})
+RETURN user1,user2

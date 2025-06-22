@@ -1,0 +1,187 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<!DOCTYPE html>
+<title>导入</title>
+<style>
+    .uploadtext {
+        position: relative;
+        width: 1000px; /*设置元素宽度*/
+        height: 200px; /*设置元素高度*/
+        overflow: auto; /*如果表格太大，添加滚动条以便查看*/
+        border: 1px solid gray;
+        border-radius: 5px;
+        padding: 10px; /*添加内边距*/
+        margin:0 auto;
+        margin-bottom: 10px;
+    }
+
+    .importtext {
+        position: relative;
+        width: 1000px; /*设置元素宽度*/
+        height: 205px; /*设置元素高度*/
+        overflow: auto; /*如果表格太大，添加滚动条以便查看*/
+        border: 1px solid gray;
+        border-radius: 5px;
+        padding: 10px; /*添加内边距*/
+        margin: 10px;
+        margin:0 auto;
+        margin-bottom: 10px;
+    }
+    .errtext {
+        width: 1000px; /*设置元素宽度*/
+        height: 200px; /*设置元素高度*/
+        overflow: auto; /*如果表格太大，添加滚动条以便查看*/
+        border: 1px solid black; /*添加边框*/
+        padding: 10px; /*添加内边距*/
+        margin:0 auto;
+    }
+    div[class="bd-clipboard"] {
+        border: 1px solid gray;
+        margin-bottom:10px;
+      }
+      .spinWrap {
+        width: 400px;
+        height: 400px;
+        position: fixed;
+        top: 85%;
+            left: 41.5%;
+            margin-left: -75px;
+            margin-top: -100px;
+    }
+        
+    .spinnerImage {
+        height: 50px;
+        width: 50px;
+        position: absolute;
+        top: 0;
+        left: 50%;
+        opacity: 1;
+        filter: alpha(opacity=100);
+        margin: 38px 0 0 -25px;
+        background:url(icon.png) no-repeat;
+    }
+
+    .loader {
+        position : absolute;
+        left : 50%;
+        margin-left : -65px;
+        border: 5px solid #cbcbca;
+        border-top: 5px solid #2380be;
+        border-radius: 50%;
+        width: 120px;
+        height: 120px;
+        display: inline-block;
+        animation: spin 0.7s linear infinite;
+    }
+        
+    .loadingMessage {
+        box-sizing: border-box;
+        width: 100%;
+        margin-top: 145px;
+        text-align: center;
+        z-index: 100;
+        outline: none;
+        color: #686565;
+    }
+
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+</style>
+<div id="graph_name" d="{{graph_name}}" style="display:none"></div>
+<div id="graph_list" d="{{ graph_list|tojson }}" style="display:none"></div>
+<div id="err" d="{{stderr}}" style="display:none"></div>
+<script type="text/javascript">
+    function on_click(){
+        document.getElementById("errtext").style.display="none";
+        document.getElementById("execute").style.display="block";
+    };
+    function confirmAction() {
+        var name = document.getElementById('graph').value;
+        var graph_list_str = document.getElementById('graph_list').getAttribute('d');
+        if (name.length==0){
+            alert("子图名不可为空");return;
+        }
+        var graph_list=graph_list_str.substring(1,graph_list_str.length-1);
+        graph_list=graph_list.split(", ");
+        if (graph_list.includes("'"+name+"'")==false){
+            alert("子图"+name+"不存在");return;
+        }
+        var confirmed = confirm("确定要删除子图"+name+"吗？");
+        if (confirmed) {
+          // 如果用户点击了确认按钮，将true作为参数传递到表单中
+          document.getElementById("confirm").value = "True";
+          document.getElementById("errtext").style.display="none";
+          document.getElementById("execute").style.display="block";
+        }
+        else{
+            document.getElementById("confirm").value = "False";
+        }
+      }
+</script>
+
+<header>
+    <h1 style="margin-right:1%;text-align:center;"><label for="text">数据导入</label> </h1>
+</header>
+<form method="post" enctype="multipart/form-data">
+    <input type="hidden" id="confirm" name="confirm" value="False">
+    <div class="uploadtext">
+        <h6 style="text-align:center;"><b>上传文件或删除子图</b></h6>
+        <div class="appNameSelect">
+            <a><b>1.子图名(自定义输入或从已有图选):</b></a>
+            <input id="graph" name="graph" type="text" list="graphlist">
+            <datalist id="graphlist">
+                {% for graph in graph_list %}
+                    <option id={{graph}} value={{graph}}>{{graph}}</option>
+                {% endfor %}
+            </datalist>
+            <button style="float:right;" type="submit" class="btn btn-primary" id="delete" name="delete" onclick="confirmAction()">删除子图</button>
+        </div>
+        <div>
+            <label for="formFile" class="form-label"><b>2.上传csv文件或schema文件(txt):</b></label>
+            <input class="form-control" type="file" multiple="multiple" accept=".txt,.csv" id="load_file" name="load_file">
+        </div>
+        <button style="float:right; margin-top:10px;" type="submit" class="btn btn-primary" id="upload" name="upload" onclick="on_click()">上传</button>
+    </div>
+    <div class="importtext">
+        <h6 style="text-align:center;"><b>导入子图</b></h6>
+        <div class="mb-3">
+            <label for="formFile" class="form-label"><b>1.导入的json文件</b></label>
+            <input class="form-control" accept="application/json" type="file" id="json" name="json">
+        </div>
+        <div>
+            <label><b>2.是否允许overwrite&ensp;</b></label> 
+            <input type="radio" id="true" name="overwrite" value="true" />
+            <label for="true">是</label>
+    
+            <input type="radio" id="false" name="overwrite" value="false" checked />
+            <label for="false">否</label>
+        </div>
+        <button  id="example" name="example" type="submit" class="btn btn-primary" onclick="on_click()">一键加载MovieDemo</button>
+        <button style="float:right" type="submit" class="btn btn-primary" id="import" name="import" onclick="on_click()">导入</button>
+    </div>
+    <div class="spinWrap" style="display:none" id="execute" name="execute">
+        <div class="loader"></div>
+        <div class="loadingMessage">执行中 请等待...</div> 
+    </div>
+    <div class="errtext" id="errtext" name="errtext">
+        <h3 align="left">
+            {{title}}
+        </h3>
+        {% for line in stderr %}
+            {{line}}<br>
+        {% endfor %}
+    </div>
+</form>
+
+
+<script>
+    var name = document.getElementById('graph_name').getAttribute('d');
+    document.getElementById('graph').value=name;
+</script>
+
+</body>
+</html>
+{% endblock %}

@@ -1,0 +1,1 @@
+match (n:Genre) return stdev(n.id),stdevp(n.id);

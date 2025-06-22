@@ -1,0 +1,1 @@
+WITH ['one','two','three'] AS coll RETURN size(coll);

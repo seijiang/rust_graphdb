@@ -1,0 +1,29 @@
+parser time:3.71933e-05
+visitor time:2.16961e-05
+exeplan build time:0.000117064
+execute time:1.49428
+total time:1.49446
+
+parser time:3.69549e-05
+visitor time:2.21729e-05
+exeplan build time:0.000143766
+execute time:1.49094
+total time:1.49114
+
+parser time:6.27041e-05
+visitor time:3.67165e-05
+exeplan build time:0.000536203
+execute time:1.46604
+total time:1.46668
+
+parser time:3.69549e-05
+visitor time:2.14577e-05
+exeplan build time:0.000176907
+execute time:1.46934
+total time:1.46957
+
+parser time:3.86238e-05
+visitor time:2.21729e-05
+exeplan build time:0.000119686
+execute time:1.50146
+total time:1.50165

@@ -1,0 +1,1 @@
+match (n:Genre) return percentileCont(n.id,0.4),percentileDisc(n.id,0.4)

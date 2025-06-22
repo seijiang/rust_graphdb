@@ -1,0 +1,50 @@
+Single Query 0 :
+  Query Part 0 :
+    MatchClause:
+      is_optional：false
+      where_expr：Expr Never
+           path_variable：""
+           node_pattern：NodePattern { variable: "n", labels: [], properties: {} }
+           pattern_element_chains：
+              direction：LeftToRight
+              detail：RelationshipDetail { variable: "r", labels: [], properties: {}, range_literal: (1, 3), effective_hops: [1, 2, 3] }
+              node_pattern：NodePattern { variable: "m", labels: [], properties: {} }
+
+    ReturnClause：
+      distinct：false
+      skip：Expr Never
+
+      limit：Expr Never
+
+      sort：
+      return:
+        as_variable：
+        expression：
+        Variable Expr:
+          name:n
+        as_variable：
+        expression：
+        Variable Expr:
+          name:m
+
+    pattern graph Pattern Graph:
+        N[0] n:
+            labels:
+        N[1] m:
+            labels:
+        R[0 --> 1] r:
+            labels:
+
+    Symbol Table(id:0):
+       Symbol:[m]  ID:2  Type:Node   Scope:Local
+       Symbol:[n]  ID:0  Type:Node   Scope:Local
+       Symbol:[r]  ID:1  Type:Relationship   Scope:Local
+
+
+plan:
+  produce_results
+    project:[n,m]
+      var_len_expand(ALL):[n-->*1..3 m]
+        all_node_scan:[n]
+
+execution time:0.077213722

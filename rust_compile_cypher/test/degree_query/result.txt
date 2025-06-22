@@ -1,0 +1,41 @@
+one degree Rust:
+	parse_time:0.0352192976
+	visitor_time:0.00040357760000000006
+	exeplan_build_time:0.0001561794
+	execute_time:0.3122362228
+	total_time:0.3480152774
+
+one degree TuGraph:
+	parse_time:0.00003004074
+	visitor_time:0.00001745226
+	exeplan_build_time:0.00011525139999999999
+	execute_time:0.12018
+	total_time:0.1203428
+
+two degree Rust:
+	parse_time:0.033149604
+	visitor_time:0.0005914113999999999
+	exeplan_build_time:0.00015291340000000002
+	execute_time:4.2957639232
+	total_time:4.3296578519999995
+
+two degree TuGraph:
+	parse_time:0.0000424862
+	visitor_time:0.00002484322
+	exeplan_build_time:0.00021872519999999998
+	execute_time:1.4844119999999998
+	total_time:1.4847
+
+three degree Rust:
+	parse_time:0.0336473914
+	visitor_time:0.0011595996
+	exeplan_build_time:0.000188944
+	execute_time:6.635050359999999
+	total_time:6.670046295000001
+
+three degree TuGraph:
+	parse_time:0.000044775
+	visitor_time:0.00002617838
+	exeplan_build_time:0.00013918859999999998
+	execute_time:1.88875
+	total_time:1.8889599999999998

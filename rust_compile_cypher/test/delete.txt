@@ -1,0 +1,1 @@
+create (n:User{id:909091,login:"today"})-[r:is_friend]->(m:User{id:100100103,login:"yesterday"}) delete n; 

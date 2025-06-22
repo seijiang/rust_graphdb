@@ -1,0 +1,1 @@
+match (n:User) with max(n.id) as id match (m:User) where m.id<id return m

@@ -1,0 +1,1 @@
+match (a),(b),(a)-[r]->(c) return a,b,c,r;

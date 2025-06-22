@@ -1,0 +1,1 @@
+match (n:Genre) return n skip 10;

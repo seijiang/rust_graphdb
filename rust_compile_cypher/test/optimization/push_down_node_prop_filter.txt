@@ -1,0 +1,2 @@
+match (n:User)-[r]->(m) where n.login="William" and n.id=2 return n;
+

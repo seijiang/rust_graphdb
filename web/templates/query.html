@@ -1,0 +1,103 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<!DOCTYPE html>
+<title>查询</title>
+
+<style> 
+       
+    .spinWrap {
+        width: 400px;
+        height: 400px;
+        position: fixed;
+        top: 60%;
+          left: 41.5%;
+          margin-left: -75px;
+          margin-top: -100px;
+    }
+     
+    .spinnerImage {
+      height: 50px;
+      width: 50px;
+      position: absolute;
+      top: 0;
+      left: 50%;
+      opacity: 1;
+      filter: alpha(opacity=100);
+      margin: 38px 0 0 -25px;
+      background:url(icon.png) no-repeat;
+    }
+
+    .loader {
+      position : absolute;
+      left : 50%;
+        margin-left : -65px;
+      border: 5px solid #cbcbca;
+      border-top: 5px solid #2380be;
+      border-radius: 50%;
+      width: 120px;
+      height: 120px;
+      display: inline-block;
+      animation: spin 0.7s linear infinite;
+    }
+     
+    .loadingMessage {
+        box-sizing: border-box;
+        width: 100%;
+        margin-top: 145px;
+        text-align: center;
+        z-index: 100;
+        outline: none;
+        color: #686565;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+</style>
+<script type="text/javascript">
+    function on_click(){
+        // 执行页面跳转
+        document.getElementById("execute").style.display="block";
+    };
+</script>
+
+
+<header>
+    <h1 style="margin-right:1%;text-align:center;">查询 </h1>
+    <!-- <h2 style="margin-right:1%;text-align:center;"><label for="text">视频换脸会将原视频中特定的人脸(被换的人脸)换成您指定的人脸(换入的人脸),上传具体需求如下:</label> </h2> -->
+</header>
+<body>
+    <form method="post">
+        <label for="graph">选择子图:</label>
+        <select class="selector" name="graph" id="graph">
+            {% for graph in graph_list %}
+                <option id={{graph}} value={{graph}}>{{graph}}</option>
+            {% endfor %}
+        </select>
+        <br>
+        <label for="cypher">Cypher:</label>
+        <div class="form-group">
+            <textarea type="textarea" class="form-control" id="cypher" name="cypher" placeholder="Enter Cypher" rows="5"></textarea>
+        </div>
+        <div class="form-group">
+            <button style="float:right" id="query" name="query" type="submit" class="btn btn-primary" onclick="on_click()">运行</button>
+        </div>
+        <div class="spinWrap" style="display:none" id="execute" name="execute">
+            <div class="loader"></div>
+            <div class="loadingMessage">执行中 请等待...</div> 
+        </div>
+    </form>
+</body>
+
+<div id="graph_name" d="{{graph_name}}" style="display:none"></div>
+<script>
+    document.getElementById('cypher').value="match (n) return n limit 100";
+    var name = document.getElementById('graph_name').getAttribute('d');
+    document.getElementById('graph').value=name;
+</script>
+
+</html>
+{% endblock %}

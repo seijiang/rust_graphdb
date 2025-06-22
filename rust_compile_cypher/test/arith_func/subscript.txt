@@ -1,0 +1,1 @@
+with ['Anne', 'John', 'Bill', 'Diane', 'Eve'] AS names RETURN names[1..3],names[1]

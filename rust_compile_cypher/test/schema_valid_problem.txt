@@ -1,0 +1,1 @@
+match (n)-[r:acted_in]-(m) return count(r);

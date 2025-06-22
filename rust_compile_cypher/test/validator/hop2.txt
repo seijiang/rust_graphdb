@@ -1,0 +1,1 @@
+match (:User)-[n*1..8]->(:Movie)<-[e*1..8]-(:Person) return e; 

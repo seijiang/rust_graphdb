@@ -1,0 +1,1 @@
+match (n:User) with n match (m:User) where m.id=n.id return m;

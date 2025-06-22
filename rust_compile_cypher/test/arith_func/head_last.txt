@@ -1,0 +1,1 @@
+WITH ['one','two','three'] AS coll RETURN coll, head(coll),last(coll);

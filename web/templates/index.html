@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<title>图数据库系统</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style1.css') }}">
+<style>
+  h1 {
+    color: #12100f;
+    font-size: 55px;
+  }
+
+  body {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: rgb(244, 247, 243);
+  }
+
+  .menuBtn {
+    margin-top: 150px;
+    margin-left: 445px;
+    margin-bottom: 10px;
+    color: #12100f;
+    background: #bfedec;
+    border-radius: 15px;
+    border: 0px;
+    height: 50px;
+    width: 300px;
+  }
+
+  .menuBtn:hover {
+    cursor: pointer;
+    transition: all 0.5s;
+    transform: scale(120%, 120%);
+  }
+</style>
+
+<header>
+    <meta charset="UTF-8">
+    <h1 style="margin-right:1%;text-align:center;"><label for="text">欢迎来到弱智图数据库系统<br>^^</label> </h1>
+    <h2 style="margin-right:1%;text-align:center;"><label for="text">由于您是尊贵的SSVIP级用户,无需密码,点击下方立即进入</label> </h2>
+  </header>
+<form method="post">
+    <button id="enter" name="enter" type="submit" value="开始使用" class="menuBtn">&#128151点击即进&#128151</button>
+</form>
+</body>
+</html>

@@ -1,0 +1,25 @@
+name: rust_pgschema
+version: "1.0"
+author: xcj,hhr,lyl
+about: 编译schema,用于数据导入
+args:
+    - config:
+        short: c
+        long: config
+        help: the path of config file or config string
+        takes_value: true
+    - save_path:
+        short: v
+        long: save_path
+        takes_value: true
+        help: the path you want to save data to
+    - graph:
+        short: g
+        long: graph
+        takes_value: true
+        help: name of graph
+    - overwrite:
+        short: o
+        long: overwrite
+        takes_value: true
+        help: do you want to overwrite previous data?

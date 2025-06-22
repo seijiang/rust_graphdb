@@ -1,0 +1,1 @@
+match (n:Genre) return variance(n.id),varianceP(n.id);

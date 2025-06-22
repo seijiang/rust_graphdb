@@ -1,0 +1,29 @@
+parser time:0.032811074
+visitor time:0.00045986
+exeplan_build time:0.000160286
+execute time:0.334909423
+total time:0.368340643
+
+parser time:0.048465688
+visitor time:0.000401496
+exeplan_build time:0.00014296
+execute time:0.312318606
+total time:0.36132875
+
+parser time:0.031333183
+visitor time:0.000388894
+exeplan_build time:0.00015185
+execute time:0.309780775
+total time:0.341654702
+
+parser time:0.031683812
+visitor time:0.000378728
+exeplan_build time:0.000161809
+execute time:0.302106912
+total time:0.334331261
+
+parser time:0.031802731
+visitor time:0.00038891
+exeplan_build time:0.000163992
+execute time:0.302065398
+total time:0.334421031

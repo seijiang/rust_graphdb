@@ -1,0 +1,1 @@
+MATCH (a:Person)-[r:acted_in]->(m:Movie {title: 'Forrest Gump'}) RETURN a, m;
